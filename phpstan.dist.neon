@@ -10,3 +10,25 @@ parameters:
             # registered conditionally in ext_localconf.php. Not referenced
             # from the analysed Classes/ tree outside Xclass/ itself.
             - Classes/Xclass/
+    ignoreErrors:
+        # The extension supports TYPO3 v12, v13 and v14 from a single code base, but PHPStan
+        # only sees the version Composer resolved (the latest one). Compatibility code for
+        # the other versions is therefore ignored (reportUnmatched: false) so that the
+        # results stay the same whatever TYPO3 version is installed.
+
+        # Removed in TYPO3 v14, still used for v12/v13
+        -
+            identifier: classConstant.notFound
+            message: '#TYPO3\\CMS\\Core\\Imaging\\Icon::SIZE_[A-Z]+#'
+            reportUnmatched: false
+        -
+            identifier: class.notFound
+            message: '#TYPO3\\CMS\\Frontend\\Controller\\TypoScriptFrontendController#'
+            reportUnmatched: false
+
+        # v14 returns a RecordInterface, older versions an array
+        -
+            identifier: method.nonObject
+            message: '#^Cannot call method toArray\(\) on array\.$#'
+            path: Classes/Preview/AbstractFlexFormPreviewRenderer.php
+            reportUnmatched: false

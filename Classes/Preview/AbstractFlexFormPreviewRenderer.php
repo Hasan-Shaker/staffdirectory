@@ -47,7 +47,7 @@ abstract class AbstractFlexFormPreviewRenderer extends StandardContentPreviewRen
         $this->typo3Version = (new Typo3Version())->getMajorVersion();
         if ($this->typo3Version >= 14) {
             // v14 returns a RecordInterface, older versions an array
-            $record = $item->getRecord()->toArray(); // @phpstan-ignore method.nonObject
+            $record = $item->getRecord()->toArray();
             $this->flexFormData = $record['pi_flexform'];
         } else {
             $record = $item->getRecord();
