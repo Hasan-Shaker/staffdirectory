@@ -1,5 +1,10 @@
 # Staffdirectory
 
+[![CI](https://github.com/xperseguers/staffdirectory/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xperseguers/staffdirectory/actions/workflows/ci.yml)
+[![Latest Stable Version](https://poser.pugx.org/causal/staffdirectory/v/stable)](https://packagist.org/packages/causal/staffdirectory)
+![GitHub license](https://img.shields.io/github/license/xperseguers/staffdirectory.svg?style=flat-square&label=License)
+[![Total Downloads](https://poser.pugx.org/causal/staffdirectory/d/total)](https://packagist.org/packages/causal/staffdirectory)
+
 ## Suggested configuration
 
 - Create a storage folder for your groups and persons
