@@ -20,7 +20,6 @@ namespace Causal\Staffdirectory\Backend\Form\Element;
 use TYPO3\CMS\Backend\Form\Element\AbstractFormElement;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
-use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Imaging\Icon;
 use TYPO3\CMS\Core\Imaging\IconFactory;
@@ -48,7 +47,8 @@ class ParentOrganizations extends AbstractFormElement
             ->where(
                 $queryBuilder->expr()->inSet(
                     'suborganizations',
-                    $queryBuilder->createNamedParameter($organizationUid, Connection::PARAM_INT)
+                    // inSet() does not support placeholders on SQLite, the value is an integer thus safe to quote
+                    $queryBuilder->quote((string)$organizationUid)
                 )
             )
             ->orderBy('long_name')
