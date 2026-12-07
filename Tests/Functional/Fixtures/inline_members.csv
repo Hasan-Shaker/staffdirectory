@@ -1,0 +1,17 @@
+"pages",,,,,,
+,"uid","pid","title","doktype",,
+,"1","0","Staff","254",,
+"be_users",,,,,,
+,"uid","pid","username","admin","password",
+,"1","0","admin","1","$2y$12$abc",
+"fe_users",,,,,,
+,"uid","pid","username","tx_extbase_type","disable",
+,"1","1","disabled.user","tx_staffdirectory","1",
+,"2","1","active.user","tx_staffdirectory","0",
+"tx_staffdirectory_domain_model_organization",,,,,,
+,"uid","pid","long_name","members",,
+,"1","1","Management","2",,
+"tx_staffdirectory_domain_model_member",,,,,,
+,"uid","pid","organization","feuser_id","position_function","sorting"
+,"1","1","1","1","Director","1"
+,"2","1","1","2","Deputy","2"
