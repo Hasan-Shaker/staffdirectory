@@ -1,6 +1,6 @@
 <?php
 
-return [
+$tca = [
     'ctrl' => [
         'title' => 'LLL:EXT:staffdirectory/Resources/Private/Language/locallang_db.xlf:tx_staffdirectory_domain_model_organization',
         'label' => 'long_name',
@@ -166,3 +166,16 @@ return [
         ],
     ],
 ];
+
+if ((new \TYPO3\CMS\Core\Information\Typo3Version())->getMajorVersion() >= 14) {
+    // TYPO3 v14 does not evaluate 'searchFields' anymore: suitable fields are searchable by default
+    // and 'searchable' may be used to exclude some of them. Keep the search on the name fields only.
+    unset($tca['ctrl']['searchFields']);
+    $tca['columns']['path_segment']['config']['searchable'] = false;
+    $tca['columns']['description']['config']['searchable'] = false;
+
+    // The field to point to the original record of a translation is automatically created by TYPO3
+    unset($tca['columns']['l10n_parent']);
+}
+
+return $tca;
