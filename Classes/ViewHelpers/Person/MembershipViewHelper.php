@@ -164,7 +164,8 @@ class MembershipViewHelper extends AbstractViewHelper
             ->where(
                 $queryBuilder->expr()->inSet(
                     'suborganizations',
-                    $queryBuilder->createNamedParameter($organizationUid, Connection::PARAM_INT)
+                    // inSet() does not support placeholders on SQLite, the value is an integer thus safe to quote
+                    $queryBuilder->quote((string)$organizationUid)
                 )
             )
             ->executeQuery()
