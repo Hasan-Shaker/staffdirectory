@@ -130,7 +130,7 @@ class PersonsXmlSitemapDataProvider extends AbstractXmlSitemapDataProvider
      */
     protected function defineUrl(array $data): array
     {
-        $pageId = $this->config['url']['pageId'] ?? $this->request->getAttribute('routing')->getPageId();
+        $pageId = $this->config['url']['pageId'] ?? $this->getCurrentPageId();
 
         $additionalParams = [];
         $additionalParams = $this->getUrlFieldParameterMap($additionalParams, $data['data']);
@@ -153,6 +153,22 @@ class PersonsXmlSitemapDataProvider extends AbstractXmlSitemapDataProvider
         $data['loc'] = $this->cObj->typoLink_URL($typoLinkConfig);
 
         return $data;
+    }
+
+    /**
+     * Returns the id of the current page, as resolved after shortcuts and mount points
+     * (same value as the former $GLOBALS['TSFE']->id).
+     */
+    protected function getCurrentPageId(): int
+    {
+        // TYPO3 v13 and later
+        $pageInformation = $this->request->getAttribute('frontend.page.information');
+        if ($pageInformation !== null) {
+            return $pageInformation->getId();
+        }
+
+        // TYPO3 v12
+        return (int)$this->request->getAttribute('frontend.controller')->id;
     }
 
     /**
