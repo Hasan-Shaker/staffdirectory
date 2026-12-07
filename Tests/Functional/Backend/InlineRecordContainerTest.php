@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace Causal\Staffdirectory\Tests\Functional\Backend;
 
 use PHPUnit\Framework\Attributes\Test;
+use TYPO3\CMS\Backend\Form\Container\FormWrapContainer;
 use TYPO3\CMS\Backend\Form\FormDataCompiler;
 use TYPO3\CMS\Backend\Form\FormDataGroup\TcaDatabaseRecord;
 use TYPO3\CMS\Backend\Form\NodeFactory;
@@ -88,7 +89,8 @@ class InlineRecordContainerTest extends FunctionalTestCase
             ],
             GeneralUtility::makeInstance(TcaDatabaseRecord::class)
         );
-        $formData['renderType'] = 'outerWrapContainer';
+        // OuterWrapContainer has been deprecated in TYPO3 v14.2
+        $formData['renderType'] = class_exists(FormWrapContainer::class) ? 'formWrapContainer' : 'outerWrapContainer';
 
         $result = GeneralUtility::makeInstance(NodeFactory::class)->create($formData)->render();
 
